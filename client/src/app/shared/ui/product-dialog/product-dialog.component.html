@@ -1,0 +1,59 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [dismissableMask]="true"
+  [header]="product?.name"
+  [style]="{width:'34rem'}"
+  (onHide)="onHide()"
+>
+  <ng-container *ngIf="product">
+    <img [src]="product.image" class="w-full h-44 object-cover rounded mb-4" [alt]="product.name" />
+    <div class="flex items-center justify-between mb-3">
+      <p-tag value="Customize" severity="info"></p-tag>
+      <span class="text-sm text-muted-color">From ${{ product.basePrice.toFixed(2) }}</span>
+    </div>
+
+    <div class="space-y-4">
+      <div *ngIf="sizeOptions.length">
+        <label class="block mb-2 font-medium">Size</label>
+        <!-- Bind to the whole object; no optionValue needed -->
+        <p-selectbutton
+          [options]="sizeOptions"
+          [(ngModel)]="size"
+          optionLabel="label"
+          aria-label="Choose size"
+        />
+      </div>
+
+      <div *ngIf="choiceOptions.length">
+        <label class="block mb-2 font-medium">Options</label>
+        <p-selectbutton
+          [options]="choiceOptions"
+          [(ngModel)]="selectedOptions"
+          [multiple]="false"
+          optionLabel="label"
+          aria-label="Choose options"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 font-medium">Quantity</label>
+        <p-inputnumber [(ngModel)]="quantity" [min]="1" inputId="qty" aria-label="Quantity"></p-inputnumber>
+      </div>
+
+      <div class="flex items-center justify-between font-semibold">
+        <span>Unit:</span>
+        <span>${{ unitPrice.toFixed(2) }}</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span>Total:</span>
+        <span class="text-xl font-bold">${{ (unitPrice * quantity).toFixed(2) }}</span>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button pButton label="Cancel" severity="secondary" (click)="close()"></button>
+        <button pButton label="Add to Cart" icon="pi pi-shopping-cart" (click)="add()"></button>
+      </div>
+    </div>
+  </ng-container>
+</p-dialog>

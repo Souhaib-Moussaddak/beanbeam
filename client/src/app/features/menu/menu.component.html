@@ -1,0 +1,60 @@
+<!-- Sticky filters -->
+<div class="sticky top-[4rem] z-40 bg-surface-0/80 dark:bg-surface-900/70 backdrop-blur border-b -mx-4 md:-mx-6 px-4 md:px-6 py-3">
+  <div class="container flex flex-col gap-3">
+    <div class="relative">
+      <span class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-muted-color"></span>
+      <!-- bridge ngModel <-> signal -->
+      <input
+        pInputText
+        [ngModel]="q()"
+        (ngModelChange)="q.set($event)"
+        placeholder="Search drinks & pastries"
+        aria-label="Search menu"
+        class="pl-9 w-full"
+      />
+    </div>
+
+    <!-- scrollable category pills -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button
+        pButton
+        [label]="'All'"
+        [outlined]="category() !== null"
+        [severity]="category() === null ? 'primary' : undefined"
+        class="rounded-full"
+        (click)="category.set(null)"
+      ></button>
+      <button
+        *ngFor="let c of categories()"
+        pButton
+        [label]="c.name"
+        [outlined]="category() !== c.slug"
+        [severity]="category() === c.slug ? 'primary' : undefined"
+        class="rounded-full"
+        (click)="category.set(c.slug)"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<!-- Grid -->
+<div class="mt-4">
+  <ng-container *ngIf="loading(); else productsTpl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <p-skeleton *ngFor="let i of [1,2,3,4,5,6,7,8,9]" height="260px" borderRadius="16px"></p-skeleton>
+    </div>
+  </ng-container>
+
+  <ng-template #productsTpl>
+    <div *ngIf="filtered().length === 0" class="text-center p-10 text-muted-color">No items match your search.</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <bb-product-card *ngFor="let p of filtered()" [product]="p" (select)="open(p)"></bb-product-card>
+    </div>
+  </ng-template>
+</div>
+
+<bb-product-dialog
+  [product]="selected()"
+  [(visible)]="dialogOpen"
+  (addToCart)="onAdd($event)"
+></bb-product-dialog>

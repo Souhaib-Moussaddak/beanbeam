@@ -1,0 +1,104 @@
+<!-- HERO -->
+<section class="relative overflow-hidden rounded-3xl border p-8 md:p-12 bg-gradient-to-br from-primary-50 to-surface-50 dark:from-surface-900 dark:to-surface-800">
+  <!-- decorative ring -->
+  <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-30 bg-primary/30"></div>
+
+  <div class="grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+        Skip the line. <span class="text-primary">Sip the joy.</span>
+      </h1>
+      <p class="text-lg text-muted-color mt-3 max-w-prose">
+        BeanBeam serves fresh coffee, curated teas, and dawn-baked pastries. Order ahead, pick up warm.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a pButton routerLink="/menu" label="Order Now" icon="pi pi-arrow-right" aria-label="Order now"></a>
+        <a pButton routerLink="/menu" label="Browse Menu" link></a>
+      </div>
+
+      <!-- quick stats -->
+      <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+        <div class="rounded-2xl border bg-surface-0/60 dark:bg-surface-900/40 p-4">
+          <div class="text-2xl font-bold">4.8★</div>
+          <div class="text-xs text-muted-color">Average rating</div>
+        </div>
+        <div class="rounded-2xl border bg-surface-0/60 dark:bg-surface-900/40 p-4">
+          <div class="text-2xl font-bold">12+</div>
+          <div class="text-xs text-muted-color">Menu items</div>
+        </div>
+        <div class="rounded-2xl border bg-surface-0/60 dark:bg-surface-900/40 p-4">
+          <div class="text-2xl font-bold">~10m</div>
+          <div class="text-xs text-muted-color">Avg. pickup</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img
+        alt="Barista pouring latte art"
+        class="w-full aspect-[4/3] object-cover rounded-3xl shadow-lg"
+        src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=1600&auto=format&fit=crop"
+      />
+      <div class="absolute -bottom-4 -left-4 bg-surface-0 dark:bg-surface-900 rounded-xl border p-3 shadow/20">
+        <div class="flex items-center gap-2">
+          <span class="pi pi-check-circle text-primary"></span>
+          <span class="text-sm">Order ready when you are</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="mt-10">
+  <h2 class="text-2xl font-bold mb-4">How it works</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="rounded-2xl border p-5 bg-surface-0/60 dark:bg-surface-900/40">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="pi pi-list-check text-primary text-2xl"></span>
+        <h3 class="font-semibold">Choose</h3>
+      </div>
+      <p class="text-muted-color">Pick from coffees, teas, and pastries. Filter and search instantly.</p>
+    </div>
+    <div class="rounded-2xl border p-5 bg-surface-0/60 dark:bg-surface-900/40">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="pi pi-sliders-h text-primary text-2xl"></span>
+        <h3 class="font-semibold">Customize</h3>
+      </div>
+      <p class="text-muted-color">Select size, milk, sugar, and extras. See price update live.</p>
+    </div>
+    <div class="rounded-2xl border p-5 bg-surface-0/60 dark:bg-surface-900/40">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="pi pi-send text-primary text-2xl"></span>
+        <h3 class="font-semibold">Pickup</h3>
+      </div>
+      <p class="text-muted-color">Place your order and grab it on arrival. No line, no fuss.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="mt-10">
+  <div class="flex items-center justify-between mb-3">
+    <h2 class="text-2xl font-bold">Featured this week</h2>
+    <a pButton routerLink="/menu" label="See All" link></a>
+  </div>
+
+  <ng-container *ngIf="!loading(); else skeletons">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <bb-product-card *ngFor="let p of featured()" [product]="p" (select)="open(p)"></bb-product-card>
+    </div>
+  </ng-container>
+
+  <ng-template #skeletons>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <p-skeleton *ngFor="let i of [1,2,3,4,5,6]" height="260px" borderRadius="16px"></p-skeleton>
+    </div>
+  </ng-template>
+</section>
+
+<bb-product-dialog
+  [product]="selected()"
+  [(visible)]="dialogOpen"
+  (addToCart)="onAdd($event)"
+></bb-product-dialog>

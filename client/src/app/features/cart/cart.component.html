@@ -1,0 +1,62 @@
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-2xl font-bold">Your Cart</h2>
+  <a pButton routerLink="/menu" label="Continue Shopping" icon="pi pi-arrow-left" link></a>
+</div>
+
+<p-table [value]="items()" *ngIf="items().length; else empty" responsiveLayout="scroll" aria-label="Cart items table" styleClass="rounded-2xl overflow-hidden">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Item</th><th>Options</th><th class="text-right">Unit</th><th class="text-center">Qty</th><th class="text-right">Total</th><th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row let-i="rowIndex">
+    <tr>
+      <td>
+        <div class="flex items-center gap-3">
+          <img [src]="row.image" [alt]="row.name" class="w-12 h-12 object-cover rounded" />
+          <div>
+            <div class="font-semibold">{{ row.name }}</div>
+            <div *ngIf="row.size" class="text-xs text-muted-color">Size: {{ row.size }}</div>
+          </div>
+        </div>
+      </td>
+      <td class="text-sm text-muted-color">{{ row.options?.join(', ') || '—' }}</td>
+      <td class="text-right">${{ row.unitPrice.toFixed(2) }}</td>
+      <td class="text-center">
+        <p-inputnumber [(ngModel)]="row.quantity" [min]="1" (ngModelChange)="updateQty(i, row.quantity)" inputId="qty-{{i}}"></p-inputnumber>
+      </td>
+      <td class="text-right">${{ (row.unitPrice * row.quantity).toFixed(2) }}</td>
+      <td class="text-right">
+        <button pButton icon="pi pi-trash" severity="danger" (click)="remove(i)" aria-label="Remove item"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<ng-template #empty>
+  <div class="rounded-2xl border p-10 text-center text-muted-color bg-surface-50 dark:bg-surface-800/40">
+    Your cart is empty. <a class="underline ml-1" routerLink="/menu">Browse the menu</a>.
+  </div>
+</ng-template>
+
+<div class="mt-6 grid md:grid-cols-2 gap-6">
+  <div class="rounded-2xl p-4 border bg-surface-0/60 dark:bg-surface-900/40">
+    <h3 class="font-semibold mb-3">Customer</h3>
+    <form [formGroup]="form" class="grid gap-3">
+      <input pInputText formControlName="name" placeholder="Name" aria-label="Customer name" />
+      <input pInputText formControlName="phone" placeholder="Phone" aria-label="Phone number" />
+      <p-selectbutton [options]="modes" formControlName="mode" optionLabel="label" optionValue="value" aria-label="Service mode"></p-selectbutton>
+    </form>
+  </div>
+
+  <div class="rounded-2xl p-4 border bg-gradient-to-br from-primary-50 to-surface-50 dark:from-surface-900 dark:to-surface-800">
+    <h3 class="font-semibold mb-2">Summary</h3>
+    <div class="flex justify-between"><span>Subtotal</span><span>${{ subtotal().toFixed(2) }}</span></div>
+    <div class="flex justify-between"><span>Tax</span><span>${{ tax().toFixed(2) }}</span></div>
+    <div class="flex justify-between text-xl font-bold mt-2"><span>Total</span><span>${{ total().toFixed(2) }}</span></div>
+    <div class="mt-4 flex gap-2">
+      <button pButton label="Clear" severity="secondary" (click)="clear()" [disabled]="!items().length"></button>
+      <button pButton label="Place Order" icon="pi pi-check" (click)="placeOrder()" [disabled]="!canPlace()"></button>
+    </div>
+  </div>
+</div>

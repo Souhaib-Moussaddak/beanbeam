@@ -1,0 +1,112 @@
+<!-- Header / Summary -->
+<section
+  class="rounded-2xl border p-5 bg-gradient-to-br from-primary-50 to-surface-50 dark:from-surface-900 dark:to-surface-800">
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- Average -->
+    <div class="flex items-center gap-4">
+      <div class="text-5xl font-extrabold leading-none">{{ avg() | number:'1.1-1' }}</div>
+      <div>
+        <p-rating [readonly]="true" [ngModel]="avg()" aria-label="Average rating"></p-rating>
+        <div class="text-muted-color text-sm">From recent reviews (this page)</div>
+      </div>
+    </div>
+
+    <!-- Distribution -->
+    <div class="md:col-span-2 space-y-2">
+      <div *ngFor="let r of ratings" class="flex items-center gap-2">
+        <span class="w-6 text-sm font-semibold">{{ r }}</span>
+        <div class="flex-1 h-3 rounded-full bg-surface-100 dark:bg-surface-800 overflow-hidden">
+          <div class="h-full bg-primary" [style.width.%]="(dist()[r] / maxCount()) * 100"></div>
+        </div>
+        <span class="w-8 text-right text-sm text-muted-color">{{ dist()[r] }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grid lg:grid-cols-5 gap-6 mt-6">
+  <!-- Form -->
+  <aside class="rounded-2xl border p-5 bg-surface-0/60 dark:bg-surface-900/40 col-span-2">
+    <h3 class="font-semibold mb-2">Leave Feedback</h3>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4 min-w-full" aria-label="Feedback form">
+      <div>
+        <label class="block mb-1 text-sm font-medium">Rating</label>
+        <p-rating formControlName="rating" aria-label="Rating"></p-rating>
+      </div>
+      <div>
+        <label class="block mb-1 text-sm font-medium">Name</label>
+        <input pInputText formControlName="authorName" class="w-full" placeholder="Your name" aria-label="Author name" />
+      </div>
+      <div>
+        <label class="block mb-1 text-sm font-medium">Comment</label>
+        <textarea pInputTextarea class="w-full" formControlName="comment" rows="4" placeholder="Your thoughts..."
+          aria-label="Comment"></textarea>
+      </div>
+      <button pButton type="submit" label="Send" [disabled]="form.invalid" class="w-full"></button>
+    </form>
+  </aside>
+
+  <!-- List -->
+  <section class="lg:col-span-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <!-- Filters -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar">
+        <button pButton [label]="'All'" [outlined]="filterRating() !== null"
+          [severity]="filterRating() === null ? 'primary' : undefined" class="rounded-full"
+          (click)="filterRating.set(null)"></button>
+        <button *ngFor="let r of ratings" pButton [label]="r + '★'" [outlined]="filterRating() !== r"
+          [severity]="filterRating() === r ? 'primary' : undefined" class="rounded-full"
+          (click)="filterRating.set(r)"></button>
+      </div>
+
+      <!-- Sort -->
+      <div class="flex gap-2">
+        <button pButton [label]="'Newest'" [outlined]="sortMode() !== 'newest'"
+          [severity]="sortMode() === 'newest' ? 'primary' : undefined" class="rounded-full"
+          (click)="sortMode.set('newest')"></button>
+        <button pButton [label]="'Highest'" [outlined]="sortMode() !== 'highest'"
+          [severity]="sortMode() === 'highest' ? 'primary' : undefined" class="rounded-full"
+          (click)="sortMode.set('highest')"></button>
+        <button pButton [label]="'Lowest'" [outlined]="sortMode() !== 'lowest'"
+          [severity]="sortMode() === 'lowest' ? 'primary' : undefined" class="rounded-full"
+          (click)="sortMode.set('lowest')"></button>
+      </div>
+    </div>
+
+    <div id="fb-list-top"></div>
+
+    <!-- Loading skeletons -->
+    <ng-container *ngIf="loading(); else listTpl">
+      <div class="grid sm:grid-cols-2 gap-3">
+        <p-skeleton *ngFor="let i of [1,2,3,4,5,6]" height="120px" borderRadius="12px"></p-skeleton>
+      </div>
+    </ng-container>
+
+    <!-- List grid -->
+    <ng-template #listTpl>
+      <div *ngIf="filteredSorted().length === 0"
+        class="rounded-2xl border p-10 text-center text-muted-color bg-surface-50 dark:bg-surface-800/40">
+        No feedback here yet. Be the first to leave a review!
+      </div>
+
+      <ul class="grid sm:grid-cols-2 gap-3">
+        <li *ngFor="let f of filteredSorted()" class="p-4 rounded-xl border bg-surface-0/90 dark:bg-surface-900/50">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold">{{ f.authorName || 'Anonymous' }}</div>
+              <div class="text-xs text-muted-color">{{ f.createdAt | date:'mediumDate' }}</div>
+            </div>
+            <p-rating [readonly]="true" [ngModel]="f.rating" aria-label="Rating"></p-rating>
+          </div>
+          <p class="mt-2">{{ f.comment }}</p>
+        </li>
+      </ul>
+
+      <div class="mt-4">
+        <p-paginator [rows]="limit()" [totalRecords]="total" [first]="(page()-1)*limit()"
+          (onPageChange)="onPageChange($event)" [rowsPerPageOptions]="[6,12,18]"
+          styleClass="rounded-2xl border"></p-paginator>
+      </div>
+    </ng-template>
+  </section>
+</div>

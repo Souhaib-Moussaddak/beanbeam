@@ -1,0 +1,74 @@
+<section class="rounded-3xl border p-6 bg-gradient-to-br from-primary-50 to-surface-50 dark:from-surface-900 dark:to-surface-800">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-extrabold tracking-tight">Get in touch</h1>
+      <p class="text-muted-color">Questions, feedback, or partnership ideas? We’d love to hear from you.</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <a class="inline-flex items-center gap-2 text-primary hover:underline" href="tel:+212600000000" aria-label="Call us">
+        <span class="pi pi-phone"></span> +90 212 123 45 67
+      </a>
+      <a class="inline-flex items-center gap-2 text-primary hover:underline" href="mailto:hello@beanbeam.cafe" aria-label="Email us">
+        <span class="pi pi-envelope"></span> hello&#64;beanbeam.cafe
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="grid lg:grid-cols-3 gap-6 mt-6">
+  <!-- Form -->
+  <section class="lg:col-span-2 rounded-2xl border p-6 bg-surface-0/60 dark:bg-surface-900/40">
+    <h2 class="font-semibold mb-4">Send a message</h2>
+    <form [formGroup]="form" (ngSubmit)="send()" class="grid gap-4" aria-label="Contact form">
+      <div class="relative">
+        <label class="block mb-1 text-sm font-medium" for="name">Name</label>
+        <span class="pi pi-user absolute left-3 top-10 text-muted-color"></span>
+        <input id="name" pInputText formControlName="name" placeholder="Your name" class="pl-9 w-full" />
+        <small *ngIf="f.name.touched && f.name.invalid" class="text-red-500">Name is required.</small>
+      </div>
+
+      <div class="relative">
+        <label class="block mb-1 text-sm font-medium" for="email">Email</label>
+        <span class="pi pi-envelope absolute left-3 top-10 text-muted-color"></span>
+        <input id="email" pInputText formControlName="email" placeholder="you@example.com" class="pl-9 w-full" />
+        <small *ngIf="f.email.touched && f.email.invalid" class="text-red-500">Valid email required.</small>
+      </div>
+
+      <div class="relative">
+        <label class="block mb-1 text-sm font-medium" for="message">Message</label>
+        <span class="pi pi-comment absolute left-3 top-[2.5rem] text-muted-color"></span>
+        <textarea id="message" pInputTextarea rows="6" formControlName="message" placeholder="How can we help?" class="pl-9 w-full"></textarea>
+        <small *ngIf="f.message.touched && f.message.invalid" class="text-red-500">Please write a short message.</small>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button pButton type="submit" label="Send message" [disabled]="form.invalid"></button>
+        <span class="text-xs text-muted-color">We reply within one business day.</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Info card -->
+  <aside class="rounded-2xl border p-6 bg-surface-0/60 dark:bg-surface-900/40">
+    <h2 class="font-semibold mb-3">Visit us</h2>
+    <ul class="space-y-2 text-sm">
+      <li class="flex items-start gap-2">
+        <span class="pi pi-map-marker text-primary mt-0.5"></span>
+        <span>123 Bean St, Istanbul</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="pi pi-clock text-primary mt-0.5"></span>
+        <span>Daily · 08:00–20:00</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="pi pi-whatsapp text-primary mt-0.5"></span>
+        <span>+90 212 123 45 67</span>
+      </li>
+    </ul>
+    <div class="mt-4 flex items-center gap-3">
+      <a class="pi pi-facebook text-2xl text-muted-color hover:text-primary" href="#" aria-label="Facebook"></a>
+      <a class="pi pi-instagram text-2xl text-muted-color hover:text-primary" href="#" aria-label="Instagram"></a>
+      <a class="pi pi-twitter text-2xl text-muted-color hover:text-primary" href="#" aria-label="Twitter"></a>
+    </div>
+  </aside>
+</div>

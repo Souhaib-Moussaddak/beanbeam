@@ -1,0 +1,15 @@
+/* Tailwind v4 core */
+@import "tailwindcss";
+
+/* PrimeNG x Tailwind utilities */
+@plugin "tailwindcss-primeui";
+
+/* ✅ Make `dark:` utilities use the `.dark` class on <html> */
+@custom-variant dark (&:where(.dark *));
+
+/* ✅ PrimeIcons (must be after the above so its font-face isn’t overridden) */
+@import "primeicons/primeicons.css";
+
+/* (optional) small globals */
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }

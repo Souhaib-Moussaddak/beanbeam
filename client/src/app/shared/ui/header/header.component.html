@@ -1,0 +1,58 @@
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur border-b">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="md:hidden -ml-1" pButton icon="pi pi-bars" text (click)="mobileOpen.set(true)" aria-label="Open menu"></button>
+        <a routerLink="/" class="flex items-center gap-2 font-extrabold text-lg tracking-tight" aria-label="BeanBeam Home">
+          <span class="pi pi-bolt text-primary"></span> BeanBeam
+        </a>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex gap-6">
+        <a *ngFor="let l of links"
+           [routerLink]="l.path"
+           routerLinkActive="text-primary"
+           [routerLinkActiveOptions]="{ exact: l.path === '/' }"
+           class="hover:text-primary transition-colors"
+           [attr.aria-label]="l.label"
+           #rla="routerLinkActive"
+           [attr.aria-current]="rla.isActive ? 'page' : null">
+          {{ l.label }}
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-1">
+        <button pButton [icon]="theme.mode() === 'dark' ? 'pi pi-sun' : 'pi pi-moon'" text (click)="theme.toggle()"
+                [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light' : 'Switch to dark'"></button>
+
+        <a routerLink="/cart" class="relative inline-block" aria-label="Cart">
+          <button pButton type="button" icon="pi pi-shopping-cart" text></button>
+          <p-badge *ngIf="count() > 0" [value]="count()" size="large" styleClass="absolute -right-2 -top-2"></p-badge>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile sidebar -->
+<p-sidebar [visible]="mobileOpen()" (visibleChange)="mobileOpen.set($event)" position="left" [modal]="true" styleClass="w-64">
+  <div class="flex items-center justify-between mb-4">
+    <div class="font-extrabold text-xl">BeanBeam</div>
+    <button pButton icon="pi pi-times" text (click)="mobileOpen.set(false)" aria-label="Close menu"></button>
+  </div>
+  <nav class="grid gap-2">
+    <a *ngFor="let l of links"
+       [routerLink]="l.path"
+       routerLinkActive="bg-surface-100 dark:bg-surface-800 text-primary"
+       [routerLinkActiveOptions]="{ exact: l.path === '/' }"
+       (click)="mobileOpen.set(false)"
+       class="px-3 py-2 rounded-lg transition-colors">
+      {{ l.label }}
+    </a>
+  </nav>
+  <div class="mt-6 border-t pt-4">
+    <button pButton [label]="theme.mode() === 'dark' ? 'Light mode' : 'Dark mode'"
+            [icon]="theme.mode() === 'dark' ? 'pi pi-sun' : 'pi pi-moon'" (click)="theme.toggle()" class="w-full"></button>
+  </div>
+</p-sidebar>

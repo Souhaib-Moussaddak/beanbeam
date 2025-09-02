@@ -1,0 +1,98 @@
+
+<footer class="mx-4 my-12  rounded-3xl border bg-surface-0/90 dark:bg-surface-900/80 backdrop-blur">
+  <!-- Top CTA / Newsletter -->
+  <section class="container mx-auto px-4 md:px-6 py-8">
+    <div class="grid lg:grid-cols-3 gap-6 items-center rounded-2xl border p-6 bg-gradient-to-br from-primary-50 to-surface-50 dark:from-surface-900 dark:to-surface-800">
+      <div class="lg:col-span-2">
+        <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Get the weekly roast</h2>
+        <p class="text-sm text-muted-color mt-1">New beans, seasonal drinks, and pastry drops—straight to your inbox.</p>
+      </div>
+      <form [formGroup]="subForm" (ngSubmit)="subscribe()" class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+        <input pInputText type="email" formControlName="email" placeholder="you@example.com" aria-label="Email address" />
+        <button pButton type="submit" label="Subscribe" [disabled]="subForm.invalid"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main footer content -->
+  <section class="container mx-auto px-4 md:px-6 py-10">
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Brand / About -->
+      <div>
+        <a routerLink="/" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
+          <span class="pi pi-bolt text-primary"></span> BeanBeam
+        </a>
+        <p class="text-sm text-muted-color mt-3">
+          Freshly roasted coffee, curated teas, and dawn-baked pastries. Order ahead, pick up warm—skip the line.
+        </p>
+        <div class="flex items-center gap-3 mt-4">
+          <a class="pi pi-facebook text-xl text-muted-color hover:text-primary" href="#" aria-label="Facebook"></a>
+          <a class="pi pi-instagram text-xl text-muted-color hover:text-primary" href="#" aria-label="Instagram"></a>
+          <a class="pi pi-twitter text-xl text-muted-color hover:text-primary" href="#" aria-label="Twitter"></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <nav aria-label="Quick links">
+        <h3 class="font-semibold mb-3">Explore</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a routerLink="/" class="hover:text-primary transition-colors">Home</a></li>
+          <li><a routerLink="/menu" class="hover:text-primary transition-colors">Menu</a></li>
+          <li><a routerLink="/cart" class="hover:text-primary transition-colors">Cart</a></li>
+          <li><a routerLink="/feedback" class="hover:text-primary transition-colors">Feedback</a></li>
+          <li><a routerLink="/contact" class="hover:text-primary transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Categories (dynamic) -->
+      <nav aria-label="Categories">
+        <h3 class="font-semibold mb-3">Categories</h3>
+        <ul class="space-y-2 text-sm">
+          <li *ngFor="let c of categories()">
+            <a routerLink="/menu" class="hover:text-primary transition-colors">{{ c.name }}</a>
+          </li>
+          <li *ngIf="!categories().length" class="text-muted-color">Loading…</li>
+        </ul>
+      </nav>
+
+      <!-- Contact / Hours -->
+      <section aria-labelledby="footer-contact">
+        <h3 id="footer-contact" class="font-semibold mb-3">Visit us</h3>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-start gap-2">
+            <span class="pi pi-map-marker text-primary mt-0.5"></span>
+            <span>123 Bean St, Istanbul</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="pi pi-clock text-primary mt-0.5"></span>
+            <span>Daily · 08:00–20:00</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="pi pi-phone text-primary mt-0.5"></span>
+            <a href="tel:+212600000000" class="hover:underline">+90 212 123 45 67</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="pi pi-envelope text-primary mt-0.5"></span>
+            <a href="mailto:hello@beanbeam.cafe" class="hover:underline">hello&#64;beanbeam.cafe</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- Bottom bar -->
+  <div class="border-t">
+    <div class="container mx-auto px-4 md:px-6 py-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+      <p class="text-sm text-muted-color">&copy; {{ year }} BeanBeam. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <a routerLink="/privacy" class="text-muted-color hover:text-primary">Privacy</a>
+        <span class="text-muted-color">•</span>
+        <a routerLink="/terms" class="text-muted-color hover:text-primary">Terms</a>
+        <span class="text-muted-color">•</span>
+        <a href="#" class="text-muted-color hover:text-primary" aria-label="Back to top" (click)="toTop($event)">
+          <span class="pi pi-arrow-up mr-1"></span>Top
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
